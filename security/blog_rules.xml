@@ -1,0 +1,15 @@
+<odoo>
+    <record id="blog_company_rule" model="ir.rule">
+        <field name="name">Blog por compañía</field>
+        <field name="model_id" ref="model_blog_blog"/>
+        <field name="domain_force">[('company_id','child_of',[user.company_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="post_company_rule" model="ir.rule">
+        <field name="name">Posts por compañía</field>
+        <field name="model_id" ref="model_blog_post"/>
+        <field name="domain_force">[('company_id','child_of',[user.company_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+</odoo>
